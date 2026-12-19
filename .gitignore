@@ -1,0 +1,7 @@
+out/
+sources.txt
+bank_data.txt
+bank_data.txt.tmp
+*.class
+.idea/
+.vscode/

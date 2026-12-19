@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BankApp — Interface locale</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Projet Java · localhost</p>
+      <h1>BankApp</h1>
+    </div>
+    <div id="sessionBox" class="session-box hidden">
+      <span id="sessionLabel"></span>
+      <button id="logoutBtn" class="button ghost" type="button">Se déconnecter</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="loginView" class="login-layout">
+      <div class="hero card">
+        <p class="eyebrow">Système bancaire</p>
+        <h2>La même logique métier, sans terminal.</h2>
+        <p>
+          Connectez-vous comme administrateur, employé ou client. Les données restent
+          sur cet ordinateur et sont sauvegardées après chaque opération.
+        </p>
+        <div class="demo-box">
+          <strong>Comptes de démonstration</strong>
+          <span>Admin : <code>admin</code> / <code>admin</code></span>
+          <span>Employé : <code>employe</code> / <code>employe</code></span>
+          <span>Client : créé par l'employé</span>
+        </div>
+      </div>
+
+      <form id="loginForm" class="card form-card">
+        <h2>Connexion</h2>
+        <label>
+          Rôle
+          <select name="role" required>
+            <option value="admin">Administrateur</option>
+            <option value="employee" selected>Employé</option>
+            <option value="customer">Client</option>
+          </select>
+        </label>
+        <label>
+          Identifiant
+          <input name="userId" autocomplete="username" required placeholder="employe">
+        </label>
+        <label>
+          Mot de passe
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button primary" type="submit">Ouvrir le tableau de bord</button>
+        <p class="hint">Interface locale de démonstration : ne l'exposez pas sur Internet avec ces mots de passe.</p>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="dashboard-head">
+        <div>
+          <p id="roleEyebrow" class="eyebrow"></p>
+          <h2 id="dashboardTitle"></h2>
+        </div>
+        <button id="refreshBtn" class="button ghost" type="button">Actualiser</button>
+      </div>
+
+      <div id="stats" class="stats"></div>
+      <div id="roleContent"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
